@@ -3,34 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hearth Ledger — a household budget that adds up</title>
-<meta name="description" content="Hearth Ledger is a household budget planner: track income and spending by category, check the 50/30/20 rule, plan savings goals, and compare your spending with Singapore averages.">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="main.js"></script>
+<title>NestEgg — the family money planner</title>
+<meta name="description" content="NestEgg is a family money planner: see where the household's money comes from and where it goes, keep savings targets on track, and check your spending against Singapore averages.">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="boot.js"></script>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#/">
-      <span class="brand-mark" aria-hidden="true">⌂</span>
-      <span class="brand-name">Hearth Ledger</span>
-      <span class="brand-tag">a household budget that adds up</span>
+<div class="shell">
+  <aside class="rail">
+    <a class="mark" href="#overview">
+      <span class="mark-egg" aria-hidden="true">◉</span>
+      <span class="mark-word">NestEgg</span>
+      <span class="mark-line">the family money planner</span>
     </a>
-    <nav class="site-nav" aria-label="Sections">
-      <a href="#/" data-route="">Dashboard</a>
-      <a href="#/plan" data-route="plan">Budget planner</a>
-      <a href="#/goals" data-route="goals">Savings goals</a>
-      <a href="#/compare" data-route="compare">Singapore averages</a>
-      <a href="#/guides" data-route="guides">Money guides</a>
+    <nav class="rail-nav" aria-label="Planner sections">
+      <a href="#overview" data-section="overview">Overview</a>
+      <a href="#money" data-section="money">Money in &amp; out</a>
+      <a href="#targets" data-section="targets">Savings targets</a>
+      <a href="#benchmarks" data-section="benchmarks">Singapore benchmarks</a>
+      <a href="#notes" data-section="notes">Money notes</a>
     </nav>
+    <p class="rail-note">Figures stay in your browser. Nothing is sent anywhere.</p>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <p class="topbar-kicker">The Tan household · 2 adults + 1 child · 4-room HDB flat</p>
+      <h1>Know where every dollar goes.</h1>
+      <p class="topbar-sub">A monthly plan for one family: income, spending, savings targets, and how the numbers stack up against Singapore households.</p>
+    </header>
+    <main id="app"></main>
+    <footer class="foot">
+      <p>NestEgg is a demo plan for one household, the Tans. Edit any figure and the totals, bars and targets update at once.</p>
+      <p>Reference figures: Singapore Department of Statistics, Report on the Household Expenditure Survey 2023 (November 2024), covering resident households from December 2022 to December 2023.</p>
+    </footer>
   </div>
-</header>
-<main id="app" class="wrap"></main>
-<footer class="site-footer">
-  <div class="wrap">
-    <p>Hearth Ledger is a demo budget for one household, the Tans. Your figures stay in your own browser — nothing is sent anywhere.</p>
-    <p>Reference figures: Singapore Department of Statistics, Report on the Household Expenditure Survey 2023 (November 2024).</p>
-  </div>
-</footer>
+</div>
 </body>
 </html>

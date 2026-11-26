@@ -1,0 +1,164 @@
+/* NestEgg — the family money planner.
+   Deep navy, warm coral and amber. Serif display type, plain sans body.
+   One stylesheet for the whole site; no web fonts, no outside files. */
+
+:root {
+  --navy: #16324f;
+  --navy-soft: #1f4266;
+  --ink: #22303c;
+  --paper: #f7f3ea;
+  --card: #fffdf7;
+  --line: #e2d9c6;
+  --coral: #e4572e;
+  --amber: #f2a541;
+  --teal: #2a9d8f;
+  --plum: #7b5ea7;
+  --sage: #6a994e;
+  --sky: #4a90a4;
+  --muted: #6b7280;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+h1, h2, h3, .mark-word { font-family: Georgia, "Times New Roman", serif; }
+a { color: var(--navy); }
+
+.shell { display: flex; min-height: 100vh; }
+.rail {
+  width: 248px; flex: 0 0 248px;
+  background: var(--navy); color: #eef2f6;
+  padding: 28px 20px;
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column; gap: 28px;
+}
+.mark { color: #fff; text-decoration: none; display: block; }
+.mark-egg { font-size: 30px; color: var(--amber); display: block; line-height: 1; }
+.mark-word { font-size: 30px; display: block; margin-top: 6px; }
+.mark-line { font-size: 13px; color: #b9c8d8; display: block; margin-top: 2px; }
+.rail-nav { display: flex; flex-direction: column; gap: 2px; }
+.rail-nav a {
+  color: #d7e0ea; text-decoration: none;
+  padding: 9px 12px; border-radius: 8px; font-size: 15px;
+}
+.rail-nav a:hover { background: var(--navy-soft); color: #fff; }
+.rail-nav a.on { background: var(--coral); color: #fff; }
+.rail-note { margin-top: auto; font-size: 12.5px; color: #9db1c4; line-height: 1.5; }
+
+.main { flex: 1; min-width: 0; padding: 34px 40px 20px; }
+.topbar { max-width: 980px; }
+.topbar-kicker {
+  margin: 0 0 8px; font-size: 13px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--coral); font-weight: 700;
+}
+.topbar h1 { margin: 0 0 10px; font-size: 42px; line-height: 1.1; color: var(--navy); }
+.topbar-sub { margin: 0; font-size: 17px; color: #43566a; max-width: 720px; }
+
+#app { max-width: 980px; margin-top: 26px; }
+section.block { margin-bottom: 34px; scroll-margin-top: 16px; }
+.block > h2 { font-size: 26px; color: var(--navy); margin: 0 0 4px; }
+.block > .lede { margin: 0 0 18px; color: #43566a; }
+
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 16px 18px;
+}
+.card .label { font-size: 12.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.card .figure { font-family: Georgia, serif; font-size: 30px; color: var(--navy); margin-top: 4px; }
+.card .hint { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.card.accent { background: var(--navy); border-color: var(--navy); color: #fff; }
+.card.accent .figure, .card.accent .label { color: #fff; }
+.card.accent .hint { color: #b9c8d8; }
+
+.panel {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 20px 22px; margin-bottom: 16px;
+}
+.panel h3 { margin: 0 0 4px; font-size: 19px; color: var(--navy); }
+.panel .sub { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+
+.bars { display: flex; flex-direction: column; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: 132px 1fr 118px; align-items: center; gap: 12px; font-size: 14px; }
+.bar-row .bar-name { font-weight: 600; }
+.bar-track { height: 18px; background: #efe9db; border-radius: 9px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 9px; }
+.bar-row .bar-val { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.meter { display: flex; height: 26px; border-radius: 13px; overflow: hidden; margin: 8px 0 10px; }
+.meter span { display: block; height: 100%; }
+.meter-key { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; color: #43566a; }
+.meter-key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; }
+
+table.lines { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.lines th { text-align: left; font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 6px 8px; border-bottom: 2px solid var(--line); }
+table.lines td { padding: 7px 8px; border-bottom: 1px solid #efe9db; vertical-align: middle; }
+table.lines td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.lines tr.total td { font-weight: 700; border-top: 2px solid var(--line); border-bottom: none; }
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+.pill {
+  display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px;
+  background: #eef2f6; color: #43566a;
+}
+input[type="number"], input[type="text"] {
+  font: inherit; padding: 6px 9px; border: 1px solid #cfc6b2;
+  border-radius: 8px; background: #fff; color: var(--ink);
+}
+input[type="number"] { width: 104px; text-align: right; }
+input[type="text"] { width: 100%; }
+button {
+  font: inherit; cursor: pointer; border: none; border-radius: 8px;
+  padding: 8px 14px; background: var(--coral); color: #fff; font-weight: 600;
+}
+button.ghost { background: #eef2f6; color: var(--navy); }
+button.small { padding: 4px 10px; font-size: 13px; }
+.add-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.add-row input[type="text"] { flex: 1; min-width: 160px; }
+
+.goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.goal { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.goal h3 { margin: 0 0 2px; font-size: 18px; color: var(--navy); }
+.goal .saved { font-family: Georgia, serif; font-size: 24px; margin: 8px 0 2px; }
+.goal .of { font-size: 13px; color: var(--muted); }
+.goal .track { height: 12px; background: #efe9db; border-radius: 6px; overflow: hidden; margin: 10px 0 8px; }
+.goal .fill { height: 100%; background: var(--teal); border-radius: 6px; }
+.goal .meta { font-size: 13.5px; color: #43566a; margin: 4px 0; }
+.goal .note { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
+.goal label { font-size: 13px; color: var(--muted); display: block; margin-top: 10px; }
+.goal input[type="number"] { width: 120px; margin-top: 3px; }
+
+.bench-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.bench-table th { text-align: left; font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 6px 8px; border-bottom: 2px solid var(--line); }
+.bench-table td { padding: 8px; border-bottom: 1px solid #efe9db; }
+.bench-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.src { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.quint { display: grid; grid-template-columns: 210px 1fr 90px; gap: 12px; align-items: center; font-size: 14px; margin: 7px 0; }
+.quint .q-track { height: 14px; background: #efe9db; border-radius: 7px; overflow: hidden; }
+.quint .q-fill { height: 100%; background: var(--sky); border-radius: 7px; }
+.quint .q-val { text-align: right; font-variant-numeric: tabular-nums; }
+
+.note-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.note { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.note h3 { margin: 0 0 6px; font-size: 18px; color: var(--navy); }
+.note p { margin: 0; font-size: 14.5px; color: #43566a; }
+.foot { max-width: 980px; border-top: 1px solid var(--line); padding: 16px 0 30px; font-size: 13px; color: var(--muted); }
+.foot p { margin: 4px 0; }
+
+@media (max-width: 900px) {
+  .shell { flex-direction: column; }
+  .rail { width: auto; flex: none; position: static; height: auto; padding: 18px 20px; gap: 14px; }
+  .rail-nav { flex-direction: row; overflow-x: auto; gap: 4px; }
+  .rail-nav a { white-space: nowrap; }
+  .rail-note { display: none; }
+  .main { padding: 22px 18px 10px; }
+  .topbar h1 { font-size: 32px; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .goals, .note-list { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 96px 1fr 96px; }
+  .quint { grid-template-columns: 130px 1fr 80px; }
+}
